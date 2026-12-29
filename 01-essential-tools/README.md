@@ -235,6 +235,14 @@ while `soft` has its own and shows `-> original`.
 ls -li
 ```
 
+It looks like this, with other numbers:
+
+```text
+16990733 -rw-r--r--. 2 student student 6 Dec 29 19:38 hard
+16990733 -rw-r--r--. 2 student student 6 Dec 29 19:38 original
+16990742 lrwxrwxrwx. 1 student student 8 Dec 29 19:38 soft -> original
+```
+
 Delete the first name. 
 
 ```bash
