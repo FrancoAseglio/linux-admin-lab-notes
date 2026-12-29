@@ -32,14 +32,14 @@ Test yourself afterwards with the [interactive quiz](quiz/): run `make quiz`, or
 ## The lab servers
 
 ```text
-                    your Mac
-        limactl shell  │  (Lima)
-          ┌────────────┴────────────┐
-     ┌────┴─────┐             ┌─────┴────┐
-     │ server1  │═══ eth1 ════│ server2  │     AlmaLinux 10, SELinux enforcing
-     │ your work│             │ the other│     2 CPUs, 2 GB of memory each
-     │ vdb  vdc │             │ vdb  vdc │     blank disks, 5 GB each
-     └──────────┘             └──────────┘
+                 your Mac
+     limactl shell  │  (Lima)
+       ┌────────────┴────────────┐
+  ┌────┴─────┐             ┌─────┴────┐
+  │ server1  │═══ eth1 ════│ server2  │  AlmaLinux 10, SELinux enforcing
+  │ your work│             │ the other│  2 CPUs, 2 GB of memory each
+  │ vdb  vdc │             │ vdb  vdc │  blank disks, 5 GB each
+  └──────────┘             └──────────┘
 ```
 
 Start the servers. The first time it prepares a base server, which takes a few minutes:
