@@ -1,5 +1,5 @@
 # =============================================================================
-# The base server: AlmaLinux 10 (a free rebuild of RHEL 10) in a real VM.
+# The base server: AlmaLinux 10 in a real VM.
 # setup.sh prepares it once as "lab-base", then clones it into server1 and server2.
 # =============================================================================
 minimumLimaVersion: 2.0.0

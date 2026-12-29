@@ -1,9 +1,9 @@
 # 🐧 Linux Administration Lab Notes
 
-Hands-on Linux administration labs that follow the objectives of the **RHCSA exam (EX200, RHEL 10)**.  
+Hands-on Linux administration labs, from the first shell commands to repairing a server that does not boot.  
 They run **on your Mac**, on two real virtual machines: disks, boot menu, SELinux and firewall behave like on a physical server.
 
-The servers run AlmaLinux 10, a free rebuild of RHEL 10.
+The servers run AlmaLinux 10.
 
 Notes from my own learning path. Not perfect, but hopefully useful. Issues and PRs welcome!
 
@@ -102,7 +102,7 @@ limactl shell --workdir /home/student server1
 | Account | Password | |
 |---|---|---|
 | `student` | `student` | may use `sudo` without a password |
-| `root` | `redhat` | for `su` and for the console |
+| `root` | `root` | for `su` and for the console |
 
 These passwords are public: the servers are for learning on your own machine.
 
@@ -114,31 +114,27 @@ These passwords are public: the servers are for learning on your own machine.
 
 Tested on an Apple Silicon Mac. `sudo` commands belong **inside** the servers, never on your Mac.
 
-## The exam objectives, and where they are
+## Topics, and where they are
 
-Red Hat may change the list: compare it with the [official page](https://www.redhat.com/en/services/training/ex200-red-hat-certified-system-administrator-rhcsa-exam) before you book.
-
-| Objective group | Labs |
+| Topic | Labs |
 |---|---|
-| Essential tools | 1, 10 (SSH) |
-| Manage software | 4 |
-| Simple shell scripts | 2 |
-| Operate running systems | 5, 6, 10 (file transfer), 12 |
-| Local storage | 7, 8 |
-| File systems | 3 (permission problems), 7, 8, 9 |
-| Deploy, configure and maintain | 4, 5, 12 |
-| Basic networking | 10, 11 |
+| Working in the shell | 1, 10 (SSH) |
+| Installing software | 4 |
+| Shell scripts | 2 |
+| Services, processes and boot | 5, 6, 10 (file transfer), 12 |
+| Disks and volumes | 7, 8 |
+| Filesystems and shares | 3 (permission problems), 7, 8, 9 |
+| Scheduling, time and upkeep | 4, 5, 12 |
+| Networking | 10, 11 |
 | Users and groups | 3 |
 | Security | 1, 3, 10, 11 |
-
-**What this repository cannot give you:** registering a system with Red Hat and using its package network. Practise that once on real RHEL 10.
 
 ## A study plan
 
 1. Labs 1 to 12, in order: the steps first, the exam drill the day after, without looking. Then the questions on that lab in the quiz.
 2. Mock exam A. Repeat the labs of the tasks you missed.
 3. Mock exams B and C, then all three again from memory.
-4. Book when each one gives 90% or more, inside the time.
+4. You are done when each one gives 90% or more, inside the time.
 
 ## Good to know
 

@@ -10,7 +10,7 @@ If the servers are not running, start them first with `make setup`.
 ## The idea in one minute
 
 A script is a list of commands in a file.  
-The exam asks for small ones: take an argument, check something, repeat something.
+Most admin scripts are small: take an argument, check something, repeat something.
 
 | Word | Plain meaning |
 |---|---|

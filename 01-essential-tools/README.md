@@ -8,7 +8,7 @@
 
 ## The idea in one minute
 
-In the exam every task goes through the shell, and the only help is what is installed on the server.        
+On a server every task goes through the shell, and often the only help is what is installed on it.        
 Two habits save the most time: **combine small commands**, and **know where the manual keeps its examples**.
 
 | Word | Plain meaning |
@@ -273,7 +273,7 @@ Hard links cannot cross filesystems or point to directories.
 ## Step 5: Pack and unpack
 
 `tar` puts many files into one archive, and gzip or bzip2 makes it smaller.      
-The exam tells you which compression to use.
+The option you choose decides which compression is used.
 
 Pack a folder and a file into one gzip archive.      
 `-c` creates, `-z` compresses with gzip, and `-f` names the archive.      
@@ -403,11 +403,11 @@ On a **directory**, `x` means "may enter" and `w` means "may create and delete f
 Admin tasks need root's rights. There are two ways to get them.
 
 Become root with `su` and run two commands.       
-`<<< redhat` types root's password for you, which is acceptable only in a lab.      
+`<<< root` types root's password for you, which is acceptable only in a lab.      
 You should see `root` and `/root`.
 
 ```bash
-su - root -c 'whoami; pwd' <<< redhat
+su - root -c 'whoami; pwd' <<< root
 ```
 
 Do the same with `sudo`: `-i` gives a root login shell, and no root password is needed.     
@@ -422,7 +422,7 @@ sudo -i whoami
 
 ## Step 8: Help without the internet
 
-In the exam you cannot search the web, but the manual is installed.      
+A server often has no internet, but the manual is installed.      
 These commands help you find the right page.     
 If a page opens full screen, press `q` to leave it.
 
@@ -472,7 +472,7 @@ rpm -qd chrony
 | a ready-made example | type `/EXAMPLES` inside `man`: `nmcli-examples`, `lvextend`, `firewall-cmd` |
 | a package's documentation | `rpm -qd <package>`, `/usr/share/doc/` |
 
-From now on, try `man` before you search the web: it is good training for the exam.
+From now on, try `man` before you search the web: it is often faster, and it works offline.
 
 ---
 

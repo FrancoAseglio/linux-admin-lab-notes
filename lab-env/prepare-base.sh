@@ -1,21 +1,21 @@
 #!/usr/bin/env bash
 # Runs once, as root, INSIDE the base server. setup.sh sends it there.
-# It turns a cloud image into something close to a plain RHEL 10 server.
+# It turns a cloud image into something close to a plain AlmaLinux 10 server.
 set -euo pipefail
 
 echo "-- packages"
-# A normal RHEL server has these; the small cloud image does not.
+# A normal server installation has these; the small cloud image does not.
 # autofs, httpd, at, flatpak... are missing on purpose: the labs install them.
 dnf -q -y install firewalld lvm2 bash-completion vim-enhanced bzip2 \
   policycoreutils-python-utils man-pages >/dev/null
 systemctl enable firewalld >/dev/null 2>&1
 
 echo "-- passwords (lab only)"
-echo 'root:redhat' | chpasswd
+echo 'root:root' | chpasswd
 echo 'student:student' | chpasswd
 
 echo "-- ssh"
-# Like a default RHEL install: passwords are accepted for normal users.
+# Like a default installation: passwords are accepted for normal users.
 rm -f /etc/ssh/sshd_config.d/50-cloud-init.conf
 
 echo "-- network"
