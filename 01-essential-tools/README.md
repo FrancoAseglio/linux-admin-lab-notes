@@ -27,6 +27,9 @@ This deletes whatever was on them.
 make reset
 ```
 
+First time here? `make reset` also does the setup, so the first run takes a few minutes.  
+After that it takes about 20 seconds.
+
 Still on your Mac: log in to server1.      
 From here on, type every command **inside this session**, not on your Mac.
 
