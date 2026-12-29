@@ -1,0 +1,5 @@
+.DS_Store
+*.swp
+
+# Marker written while the base server is being prepared
+/lab-env/.base-incomplete

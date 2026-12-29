@@ -1,0 +1,40 @@
+# =============================================================================
+# The base server: AlmaLinux 10 (a free rebuild of RHEL 10) in a real VM.
+# setup.sh prepares it once as "lab-base", then clones it into server1 and server2.
+# =============================================================================
+minimumLimaVersion: 2.0.0
+
+base:
+- template:_images/almalinux-10
+
+vmType: vz
+cpus: 2
+memory: 2GiB
+disk: 20GiB
+
+# No folders shared with your Mac: a server should be on its own.
+mounts: []
+
+containerd:
+  system: false
+  user: false
+
+# You log in as "student", with sudo.
+user:
+  name: student
+  home: /home/student
+  uid: 1000
+
+# eth0: internet and SSH. Do not touch it in the labs.
+# eth1: connected to the other server, yours to configure in lab 10.
+networks:
+- lima: user-v2
+- lima: user-v2
+  interface: eth1
+
+# Do not publish the servers' ports on your Mac.
+portForwards:
+- guestIP: 0.0.0.0
+  guestPortRange: [1, 65535]
+  proto: any
+  ignore: true
