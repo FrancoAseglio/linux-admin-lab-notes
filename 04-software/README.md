@@ -153,9 +153,9 @@ sudo tee /etc/yum.repos.d/lab.repo <<'EOF'
 [lab]
 name=Lab repository
 baseurl=file:///srv/repo
+gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-AlmaLinux-10
 enabled=1
 gpgcheck=1
-gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-AlmaLinux-10
 EOF
 ```
 
