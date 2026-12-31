@@ -4,12 +4,15 @@
 
 **Starting state:** fresh servers. All commands run on **server1**, except the two in Bootstrap.
 
-**How to work:** read the line above each command, run the command, then compare what you see before you go on.
+**How to work:** read the line above each command, run the command,  
+then compare what you see before you go on.
 
 ## The idea in one minute
 
-On a server every task goes through the shell, and often the only help is what is installed on it.        
-Two habits save the most time: **combine small commands**, and **know where the manual keeps its examples**.
+On a server every task goes through the shell,  
+and often the only help is what is installed on it.        
+Two habits save the most time:  
+**combine small commands**, and **know where the manual keeps its examples**.
 
 | Word | Plain meaning |
 |---|---|
@@ -43,9 +46,11 @@ make shell
 
 A command writes its results and its error messages to two separate channels.      
 Both normally land on your screen.      
-Here you send them to files instead, which is how you save a result or keep errors out of it.
+Here you send them to files instead,  
+which is how you save a result or keep errors out of it.
 
-Ask `ls` for one file that exists and one that does not, so it produces both a result and an error.       
+Ask `ls` for one file that exists and one that does not,  
+so it produces both a result and an error.       
 `>` sends the result to `out.txt`, and `2>` sends the error to `err.txt`. Nothing appears on screen.
 
 ```bash
@@ -85,7 +90,8 @@ wc -l both.txt
 ```
 
 Write to a file that only root may write.      
-`tee` saves what it receives to the file and also shows it on screen, so you should see `from tee`.
+`tee` saves what it receives to the file and also shows it on screen,  
+so you should see `from tee`.
 
 ```bash
 echo "from tee" | sudo tee /root/tee.txt
@@ -98,7 +104,8 @@ echo "from tee" | sudo tee /root/tee.txt
 | `2> file` | errors to the file |
 | `> file 2>&1` | both to the same file |
 
-**Why `sudo tee`?** `sudo echo x > /root/file` fails, because your own shell opens the file, not sudo.        
+**Why `sudo tee`?** `sudo echo x > /root/file` fails,  
+because your own shell opens the file, not sudo.        
 With `sudo tee`, the program that opens the file runs as root.
 
 ## Step 2: Search inside files
@@ -123,20 +130,23 @@ grep -E '^(root|student):' /etc/passwd
 ```
 
 Show only the real settings of a file:      
-the first `grep` drops the comments, the second drops the empty lines, and `head -5` keeps the first five.
+the first `grep` drops the comments, the second drops the empty lines,  
+and `head -5` keeps the first five.
 
 ```bash
 grep -v '^#' /etc/login.defs | grep -v '^$' | head -5
 ```
 
-Count the accounts that cannot log in. `-c` prints the number of matching lines instead of the lines.
+Count the accounts that cannot log in.  
+`-c` prints the number of matching lines instead of the lines.
 
 ```bash
 grep -c 'nologin$' /etc/passwd
 ```
 
 List the files under `/etc` that mention `student`.       
-`-r` searches every subfolder, `-l` prints only file names, and `2>/dev/null` throws the errors away.
+`-r` searches every subfolder, `-l` prints only file names,  
+and `2>/dev/null` throws the errors away.
 
 ```bash
 sudo grep -rl 'student' /etc 2>/dev/null
@@ -161,7 +171,8 @@ The quotes stop the shell from expanding `*` itself.
 sudo find /etc -name '*.conf' -size +20k
 ```
 
-Find by **permission**: programs with the setuid bit (`4000`), which run with their owner's rights.      
+Find by **permission**: programs with the setuid bit (`4000`),  
+which run with their owner's rights.      
 `-type f` means files only. `sudo` and `passwd` should be in the list.
 
 ```bash
@@ -382,7 +393,8 @@ ls -l perm
 ```
 
 Change permissions with **letters**:      
-add execute for the owner (`u+x`), remove read from the group (`g-r`), and set others to read only (`o=r`).
+add execute for the owner (`u+x`), remove read from the group (`g-r`),  
+and set others to read only (`o=r`).
 
 ```bash
 chmod u+x,g-r,o=r perm
@@ -428,7 +440,8 @@ You should see `root`.
 sudo -i whoami
 ```
 
-`su -` asks for **root's** password and gives a full login shell; without the dash you keep your old environment.  
+`su -` asks for **root's** password and gives a full login shell;  
+without the dash you keep your old environment.  
 `sudo` uses your own rights.
 
 ## Step 8: Help without the internet
@@ -541,7 +554,8 @@ cat locked/file
 
 Without looking above:
 
-1. Copy every file under `/etc` that is larger than 100 KB into `/root/big`, keeping owner and permissions.
+1. Copy every file under `/etc` that is larger than 100 KB into `/root/big`,  
+   keeping owner and permissions.
 2. Save all lines of `/etc/services` that start with `http` in `/root/http.txt`.
 3. Pack `/etc/ssh` into `/root/ssh.tar.bz2`.
 4. Create a soft link `/root/logs` to `/var/log`.
@@ -561,7 +575,8 @@ Copy every file larger than 100 KB into it. `cp -a` keeps owner and permissions.
 sudo find /etc -type f -size +100k -exec cp -a {} /root/big/ \;
 ```
 
-**Task 2.** Save the lines that start with `http`. `tee` writes as root, and `> /dev/null` hides its copy on screen.
+**Task 2.** Save the lines that start with `http`.  
+`tee` writes as root, and `> /dev/null` hides its copy on screen.
 
 ```bash
 grep '^http' /etc/services | sudo tee /root/http.txt > /dev/null

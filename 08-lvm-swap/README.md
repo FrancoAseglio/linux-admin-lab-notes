@@ -4,7 +4,8 @@
 
 **Starting state:** fresh servers. All commands run on **server1**.
 
-**How to work:** read the line above each command, run the command, then compare what you see before you go on.
+**How to work:** read the line above each command, run the command,  
+then compare what you see before you go on.
 
 ## The idea in one minute
 
@@ -25,7 +26,8 @@ A partition has a fixed size. **LVM** puts a flexible layer in between:
 
 ### Bootstrap
 
-On your **Mac**, in the root folder of this repository: create two fresh servers. This deletes whatever was on them.
+On your **Mac**, in the root folder of this repository: create two fresh servers.  
+This deletes whatever was on them.
 
 ```console
 make reset
@@ -41,9 +43,11 @@ make shell
 
 ## Step 1: Build it from the bottom up
 
-You build the three layers in the diagram: a physical volume, a group on top of it, and a logical volume inside the group.
+You build the three layers in the diagram:  
+a physical volume, a group on top of it, and a logical volume inside the group.
 
-Create a partition table on `vdb` with one 2 GiB partition, and mark it as meant for LVM (`set 1 lvm on`).
+Create a partition table on `vdb` with one 2 GiB partition,  
+and mark it as meant for LVM (`set 1 lvm on`).
 
 ```bash
 sudo parted -s /dev/vdb mklabel gpt mkpart lvm1 1MiB 2GiB set 1 lvm on
@@ -100,7 +104,8 @@ sudo lvs
 
 ## Step 2: Use it like any disk
 
-A logical volume behaves like a partition: format it, then mount it. Its path is `/dev/GROUP/VOLUME`.
+A logical volume behaves like a partition: format it, then mount it.  
+Its path is `/dev/GROUP/VOLUME`.
 
 Format it as XFS.
 
@@ -138,7 +143,8 @@ Save a file on it. You will check later that it is still there.
 echo 'do not lose me' | sudo tee /web/file
 ```
 
-Check the size: about 440 MB. The volume has 500, and the filesystem keeps a part for itself.
+Check the size: about 440 MB.  
+The volume has 500, and the filesystem keeps a part for itself.
 
 ```bash
 df -h /web
@@ -190,7 +196,8 @@ df -h /web
 
 ## Step 4: The pool is full, add a brick
 
-A volume can only grow while its group has free space. When that runs out, you add another disk to the group.
+A volume can only grow while its group has free space.  
+When that runs out, you add another disk to the group.
 
 Ask for more than the group has.
 
@@ -315,7 +322,8 @@ Prepare it as swap.
 sudo mkswap /dev/vg_small/lv_swap
 ```
 
-Add the line for every boot. The mount point is `none`, because swap does not appear in a folder.
+Add the line for every boot.  
+The mount point is `none`, because swap does not appear in a folder.
 
 ```bash
 echo '/dev/vg_small/lv_swap none swap defaults 0 0' | sudo tee -a /etc/fstab
@@ -349,7 +357,8 @@ On a partition it is the same, with type `swap` and the UUID in fstab.
 
 ## Step 7: Take it apart
 
-Removing works in the opposite order from building. Stop using a volume before you delete it.
+Removing works in the opposite order from building.  
+Stop using a volume before you delete it.
 
 Remove the volume that nobody uses. `-y` answers "yes" for you.
 
@@ -585,7 +594,8 @@ sudo lvextend -r -L 1G /dev/vg_exam/lv_exam
 
 </details>
 
-Restart server1. Your session closes. Wait about half a minute, then log in again with `make shell`.
+Restart server1. Your session closes.  
+Wait about half a minute, then log in again with `make shell`.
 
 ```bash reboot
 sudo reboot

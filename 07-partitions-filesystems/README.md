@@ -4,7 +4,8 @@
 
 **Starting state:** fresh servers. All commands run on **server1**.
 
-**How to work:** read the line above each command, run the command, then compare what you see before you go on.
+**How to work:** read the line above each command, run the command,  
+then compare what you see before you go on.
 
 ## The idea in one minute
 
@@ -20,11 +21,13 @@ disk (vdb)  →  partition (vdb1)  →  filesystem (xfs)  →  mount point (/dat
 | **UUID** | the filesystem's unique id. It never changes; `vdb` might |
 | **fstab** | the list of what to mount at boot |
 
-> A wrong line in `/etc/fstab` can stop the server from booting. Always run `sudo findmnt --verify` and `sudo mount -a` before you reboot.
+> A wrong line in `/etc/fstab` can stop the server from booting.  
+> Always run `sudo findmnt --verify` and `sudo mount -a` before you reboot.
 
 ### Bootstrap
 
-On your **Mac**, in the root folder of this repository: create two fresh servers. This deletes whatever was on them.
+On your **Mac**, in the root folder of this repository: create two fresh servers.  
+This deletes whatever was on them.
 
 ```console
 make reset
@@ -78,7 +81,8 @@ df -hT
 
 ## Step 2: Create partitions
 
-You divide `vdb` into three parts. `parted -s` does it without asking questions, so check the disk's name before you press Enter.
+You divide `vdb` into three parts.  
+`parted -s` does it without asking questions, so check the disk's name before you press Enter.
 
 Create an empty GPT partition table. **This erases the disk.**
 
@@ -86,7 +90,8 @@ Create an empty GPT partition table. **This erases the disk.**
 sudo parted -s /dev/vdb mklabel gpt
 ```
 
-Create the first partition, called `data`, from 1 MiB to 1 GiB. The two numbers are its start and its end, not its size.
+Create the first partition, called `data`, from 1 MiB to 1 GiB.  
+The two numbers are its start and its end, not its size.
 
 ```bash
 sudo parted -s /dev/vdb mkpart data 1MiB 1GiB
@@ -133,7 +138,8 @@ d   delete                                 w   write and quit      q   quit, cha
 
 ## Step 3: Format
 
-A new partition cannot hold files until it has a filesystem. You put a different type on each one, and give each a label.
+A new partition cannot hold files until it has a filesystem.  
+You put a different type on each one, and give each a label.
 
 Format the first as XFS. `-L` sets the label, `-q` hides the details.
 
@@ -167,7 +173,8 @@ lsblk -f /dev/vdb
 
 ## Step 4: Mount by hand, then for good
 
-Mounting makes a filesystem appear in a folder. With `mount` it lasts until the reboot; a line in `/etc/fstab` makes it permanent.
+Mounting makes a filesystem appear in a folder.  
+With `mount` it lasts until the reboot; a line in `/etc/fstab` makes it permanent.
 
 Create three empty folders to use as mount points.
 
@@ -199,7 +206,8 @@ Read the partition's UUID and save it in a variable.
 uuid=$(sudo blkid -s UUID -o value /dev/vdb1)
 ```
 
-Add the permanent line for `/data`, by UUID. `tee -a` **adds** to the file: without `-a` it would replace your fstab.
+Add the permanent line for `/data`, by UUID.  
+`tee -a` **adds** to the file: without `-a` it would replace your fstab.
 
 ```bash
 echo "UUID=$uuid /data xfs defaults 0 0" | sudo tee -a /etc/fstab
@@ -266,7 +274,8 @@ ls -l /share/mine
 
 The real test of fstab is a restart.
 
-Restart server1. Your session closes. Wait about half a minute, then log in again with `make shell`.
+Restart server1. Your session closes.  
+Wait about half a minute, then log in again with `make shell`.
 
 ```bash reboot
 sudo reboot
@@ -318,7 +327,8 @@ The order matters: unmount, remove from fstab, then delete.
 
 ## Step 7: Repair and labels
 
-Filesystems are checked while they are **unmounted**. Each type has its own tools: `e2fsck` and `tune2fs` for ext4, `xfs_repair` and `xfs_admin` for XFS.
+Filesystems are checked while they are **unmounted**.  
+Each type has its own tools: `e2fsck` and `tune2fs` for ext4, `xfs_repair` and `xfs_admin` for XFS.
 
 Unmount the ext4 partition.
 
@@ -380,7 +390,9 @@ Change its label.
 sudo xfs_admin -L newdata /dev/vdb1
 ```
 
-Mount it again. With only the folder's name, `mount` finds the rest in fstab. That line uses the UUID, so the new label does not matter.
+Mount it again.  
+With only the folder's name, `mount` finds the rest in fstab.  
+That line uses the UUID, so the new label does not matter.
 
 ```bash
 sudo mount /data
@@ -459,13 +471,16 @@ Often it is your own shell, standing in the folder: `cd ~`.
 
 On `vdc`:
 
-1. Create a 700 MiB partition, format it as ext4 and mount it at `/mnt/backup` at every boot, by UUID, read-only.
-2. Create a 500 MiB partition, format it as VFAT, and mount it at `/mnt/usb` at every boot, by label `USB`.
+1. Create a 700 MiB partition, format it as ext4  
+   and mount it at `/mnt/backup` at every boot, by UUID, read-only.
+2. Create a 500 MiB partition, format it as VFAT,  
+   and mount it at `/mnt/usb` at every boot, by label `USB`.
 
 <details>
 <summary>Solution</summary>
 
-**Both tasks.** Create the table and the two partitions in one command. 1 to 701 is 700 MiB, and 701 to 1201 is 500 MiB.
+**Both tasks.** Create the table and the two partitions in one command.  
+1 to 701 is 700 MiB, and 701 to 1201 is 500 MiB.
 
 ```bash
 sudo parted -s /dev/vdc mklabel gpt mkpart backup 1MiB 701MiB mkpart usb 701MiB 1201MiB

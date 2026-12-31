@@ -1,7 +1,9 @@
 # 🐧 Linux Administration Lab Notes
 
-Hands-on Linux administration labs, from the first shell commands to repairing a server that does not boot.  
-They run **on your Mac**, on two real virtual machines: disks, boot menu, SELinux and firewall behave like on a physical server.
+Hands-on Linux administration labs,  
+from the first shell commands to repairing a server that does not boot.  
+They run **on your Mac**, on two real virtual machines:  
+disks, boot menu, SELinux and firewall behave like on a physical server.
 
 The servers run AlmaLinux 10.
 
@@ -25,9 +27,11 @@ Notes from my own learning path. Not perfect, but hopefully useful. Issues and P
 | 12 | [`12-boot-recovery`](12-boot-recovery/) | Kernel arguments, lost root password, a server that does not boot |
 | 13 | [`13-mock-exams`](13-mock-exams/) | Three timed exams, graded automatically after a reboot |
 
-Every lab has the same shape: the idea in one minute, numbered steps, a **break it, fix it**, an **exam drill** with a hidden solution, and a checkpoint.
+Every lab has the same shape: the idea in one minute, numbered steps,  
+a **break it, fix it**, an **exam drill** with a hidden solution, and a checkpoint.
 
-Test yourself afterwards with the [interactive quiz](quiz/): run `make quiz`, or open `quiz/index.html` in a browser.
+Test yourself afterwards with the [interactive quiz](quiz/):  
+run `make quiz`, or open `quiz/index.html` in a browser.
 
 ## The lab servers
 
@@ -85,7 +89,8 @@ make quiz
 ```
 
 Run them from the root of the repository. `make` alone lists them all.  
-They only call the scripts in [`lab-env`](lab-env/) and [`13-mock-exams`](13-mock-exams/): `make reset` and `./lab-env/reset.sh` are the same.
+They only call the scripts in [`lab-env`](lab-env/) and [`13-mock-exams`](13-mock-exams/):  
+`make reset` and `./lab-env/reset.sh` are the same.
 
 Log in:
 
@@ -131,7 +136,8 @@ Tested on an Apple Silicon Mac. `sudo` commands belong **inside** the servers, n
 
 ## A study plan
 
-1. Labs 1 to 12, in order: the steps first, the exam drill the day after, without looking. Then the questions on that lab in the quiz.
+1. Labs 1 to 12, in order: the steps first, the exam drill the day after, without looking.  
+   Then the questions on that lab in the quiz.
 2. Mock exam A. Repeat the labs of the tasks you missed.
 3. Mock exams B and C, then all three again from memory.
 4. You are done when each one gives 90% or more, inside the time.
@@ -139,7 +145,8 @@ Tested on an Apple Silicon Mac. `sudo` commands belong **inside** the servers, n
 ## Good to know
 
 - `/dev/vdd` is a small read-only disk that Lima needs: ignore it.
-- The virtual network between the servers does not carry IPv6. You can configure and check it, but not ping across.
+- The virtual network between the servers does not carry IPv6.  
+  You can configure and check it, but not ping across.
 - `eth0` carries your login. The labs use `eth1`.
 - A server does not come back? `make reset`.
 

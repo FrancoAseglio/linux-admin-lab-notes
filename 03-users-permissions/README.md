@@ -4,7 +4,8 @@
 
 **Starting state:** fresh servers. All commands run on **server1**.
 
-**How to work:** read the line above each command, run the command, then compare what you see before you go on.
+**How to work:** read the line above each command, run the command,  
+then compare what you see before you go on.
 
 ## The idea in one minute
 
@@ -16,7 +17,8 @@
 | `/etc/login.defs` | defaults for **new** users |
 | `/etc/sudoers.d/` | who may use `sudo` |
 
-Every user has one **primary** group (owns the files they create) and any number of **supplementary** groups.
+Every user has one **primary** group (owns the files they create)  
+and any number of **supplementary** groups.
 
 ### Bootstrap
 
@@ -47,7 +49,8 @@ Create the group `developers`. `-g` chooses its id number.
 sudo groupadd -g 5000 developers
 ```
 
-Create `anna` with a chosen user id (`-u`), a supplementary group (`-G`) and a comment, here the full name (`-c`).
+Create `anna` with a chosen user id (`-u`),  
+a supplementary group (`-G`) and a comment, here the full name (`-c`).
 
 ```bash
 sudo useradd -u 3001 -G developers -c 'Anna Rossi' anna
@@ -181,7 +184,8 @@ It **replaces** her supplementary groups, so she would lose `developers`.
 ## Step 3: Password aging
 
 Password aging forces people to change their password.       
-`chage` sets it for one existing user; `/etc/login.defs` sets the default for users you create later.        
+`chage` sets it for one existing user;  
+`/etc/login.defs` sets the default for users you create later.        
 The table below explains the options.
 
 Set three rules for anna: maximum age, minimum age and warning time.
@@ -269,7 +273,8 @@ sudo -l -U anna
 ```
 
 Act as anna and use the allowed command.       
-The first `sudo -u anna` makes you anna; the second is hers. `-n` means "fail instead of asking for a password".
+The first `sudo -u anna` makes you anna; the second is hers.  
+`-n` means "fail instead of asking for a password".
 
 ```bash
 sudo -u anna sudo -n systemctl is-active sshd
@@ -284,7 +289,8 @@ sudo -u anna sudo -n cat /etc/shadow
 **Expect:** the first works, the second is refused.
 
 `%` means group.       
-Members of `wheel` get full sudo by default: `usermod -aG wheel anna` is enough for "give anna administrator rights".          
+Members of `wheel` get full sudo by default:  
+`usermod -aG wheel anna` is enough for "give anna administrator rights".          
 Files in `sudoers.d` with a **dot** in their name are ignored.
 
 ## Step 5: Default permissions
@@ -347,7 +353,8 @@ With 027, files become 640 and directories 750.
 
 ## Step 6: A folder for a team
 
-A common task: a folder where every member of a team can work on every file, and nobody else can enter.
+A common task: a folder where every member of a team can work on every file,  
+and nobody else can enter.
 
 Create the folder.
 
@@ -448,7 +455,8 @@ To fix it for good, both users need `umask 002`.
 2. Create `marco` (id 3100, member of `ops`) and `sara` (no login shell, not a member).
 3. marco's password expires every 30 days.
 4. Members of `ops` may run any command with sudo, without a password.
-5. `/srv/ops` belongs to group `ops`; members can read and write; others see nothing; new files belong to `ops`.
+5. `/srv/ops` belongs to group `ops`;  
+   members can read and write; others see nothing; new files belong to `ops`.
 
 <details>
 <summary>Solution</summary>

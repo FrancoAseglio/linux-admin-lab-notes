@@ -2,10 +2,12 @@
 
 **Goal:** install software from the internet, from a repository you configure, and from Flatpak.
 
-**Starting state:** servers running. All commands run on **server1**: log in with `make shell` on your Mac.       
+**Starting state:** servers running.  
+All commands run on **server1**: log in with `make shell` on your Mac.       
 If the servers are not running, start them first with `make setup`.
 
-**How to work:** read the line above each command, run the command, then compare what you see before you go on.
+**How to work:** read the line above each command, run the command,  
+then compare what you see before you go on.
 
 ## The idea in one minute
 
@@ -141,12 +143,14 @@ ls /srv/repo
 
 ## Step 4: Configure a repository
 
-A repository is configured by a small text file in `/etc/yum.repos.d/` whose name ends in `.repo`.        
+A repository is configured by a small text file  
+in `/etc/yum.repos.d/` whose name ends in `.repo`.        
 Writing one by hand is a typical admin task.
 
 Create the file for your local repository.      
 Paste the whole block.        
-The key that `gpgkey` points to is already on the server; dnf uses it to check who made the packages.
+The key that `gpgkey` points to is already on the server;  
+dnf uses it to check who made the packages.
 
 ```bash
 sudo tee /etc/yum.repos.d/lab.repo <<'EOF'
@@ -337,7 +341,8 @@ Remove the repository by deleting its file.
 sudo rm /etc/yum.repos.d/lab.repo
 ```
 
-**Task 2.** Write the new repository file. Each `\n` starts a new line, so this creates the same kind of file as in step 4.
+**Task 2.** Write the new repository file.  
+Each `\n` starts a new line, so this creates the same kind of file as in step 4.
 
 ```bash
 printf '[extra]\nname=extra\nbaseurl=file:///srv/repo\nenabled=1\ngpgcheck=0\n' | sudo tee /etc/yum.repos.d/extra.repo

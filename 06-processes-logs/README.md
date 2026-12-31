@@ -2,9 +2,12 @@
 
 **Goal:** find what is using the server, decide who goes first, and read what happened.
 
-**Starting state:** servers running. All commands run on **server1**: log in with `make shell` on your Mac. If the servers are not running, start them first with `make setup`.
+**Starting state:** servers running.  
+All commands run on **server1**: log in with `make shell` on your Mac.  
+If the servers are not running, start them first with `make setup`.
 
-**How to work:** read the line above each command, run the command, then compare what you see before you go on.
+**How to work:** read the line above each command, run the command,  
+then compare what you see before you go on.
 
 ## The idea in one minute
 
@@ -20,7 +23,9 @@
 
 ## Step 1: Find the hungry process
 
-A server is slow: which process is to blame? You start a busy process on purpose, then find it in three ways. It stops by itself after 5 minutes, so if it is gone before step 3, start it again.
+A server is slow: which process is to blame?  
+You start a busy process on purpose, then find it in three ways.  
+It stops by itself after 5 minutes, so if it is gone before step 3, start it again.
 
 Start the busy process in the background (`&`) and give it 2 seconds to get going.
 
@@ -28,7 +33,10 @@ Start the busy process in the background (`&`) and give it 2 seconds to get goin
 (timeout 300 sha256sum /dev/zero &); sleep 2
 ```
 
-List the processes that use the most CPU. `-e` means all processes, `-o` chooses the columns, and the `-` in `--sort=-%cpu` puts the highest first. `sha256sum` should be at the top.
+List the processes that use the most CPU.  
+`-e` means all processes, `-o` chooses the columns,  
+and the `-` in `--sort=-%cpu` puts the highest first.  
+`sha256sum` should be at the top.
 
 ```bash
 ps -eo pid,ni,%cpu,%mem,user,comm --sort=-%cpu | head -4
@@ -61,11 +69,13 @@ Find a process by name. You should see its PID and its full command.
 pgrep -a sha256sum
 ```
 
-In an interactive `top`: `P` sorts by CPU, `M` by memory, `k` kills, `r` changes the nice value, `q` quits.
+In an interactive `top`:  
+`P` sorts by CPU, `M` by memory, `k` kills, `r` changes the nice value, `q` quits.
 
 ## Step 2: Priority
 
-When processes compete for the CPU, the nice value decides who gets more of it. A higher number means a **lower** priority.
+When processes compete for the CPU, the nice value decides who gets more of it.  
+A higher number means a **lower** priority.
 
 Save the PID in a variable, so you do not have to type it. It lasts until you log out.
 
@@ -97,7 +107,8 @@ Now with sudo. Negative values give a higher priority than normal.
 sudo renice -n -5 -p $pid
 ```
 
-Use `nice` to start a **new** process with a chosen value. `renice` is for processes that already run.
+Use `nice` to start a **new** process with a chosen value.  
+`renice` is for processes that already run.
 
 ```bash
 nice -n 15 sleep 200 &
@@ -145,7 +156,9 @@ kill -l | head -3
 
 ## Step 4: Read the journal
 
-systemd collects the messages of all services in the journal. The skill is in filtering it. `--no-pager` prints straight to the screen; without it, press `q` to leave.
+systemd collects the messages of all services in the journal.  
+The skill is in filtering it.  
+`--no-pager` prints straight to the screen; without it, press `q` to leave.
 
 Show the last 5 messages.
 
@@ -198,7 +211,8 @@ sudo journalctl -k --no-pager | head -2
 
 ## Step 5: Text logs
 
-Besides the journal, many servers keep traditional text files in `/var/log`. You can read them with `tail` and `grep`.
+Besides the journal, many servers keep traditional text files in `/var/log`.  
+You can read them with `tail` and `grep`.
 
 Is the program that writes them installed?
 
@@ -225,13 +239,16 @@ sudo tail -3 /var/log/secure
 ```
 
 `rsyslog` writes these files: `messages` is general, `secure` is logins and sudo.  
-If they are missing, `sudo dnf install rsyslog && sudo systemctl enable --now rsyslog` creates them.
+If they are missing,  
+`sudo dnf install rsyslog && sudo systemctl enable --now rsyslog` creates them.
 
 ## Step 6: Keep the journal after a reboot
 
-If a server crashes, the messages from before the crash are the ones you need. First see where the journal is kept now, then make it permanent.
+If a server crashes, the messages from before the crash are the ones you need.  
+First see where the journal is kept now, then make it permanent.
 
-See which of the two folders exists: `/run` is memory, `/var` is disk. An error for one of them is normal.
+See which of the two folders exists: `/run` is memory, `/var` is disk.  
+An error for one of them is normal.
 
 ```bash
 ls -d /run/log/journal /var/log/journal
@@ -275,7 +292,8 @@ Check. You should see a folder with a long name, the server's id.
 ls -d /var/log/journal/*
 ```
 
-Restart server1. Your session closes. Wait about half a minute, then log in again with `make shell`.
+Restart server1. Your session closes.  
+Wait about half a minute, then log in again with `make shell`.
 
 ```bash reboot
 sudo reboot
@@ -299,7 +317,8 @@ Creating `/var/log/journal` is also enough: the default `Storage=auto` uses it i
 
 ## Step 7: Tuning profiles
 
-`tuned` adjusts many system settings at once for a purpose, such as saving power or running as a virtual machine.
+`tuned` adjusts many system settings at once for a purpose,  
+such as saving power or running as a virtual machine.
 
 Is the service running?
 

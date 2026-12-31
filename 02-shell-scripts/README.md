@@ -2,10 +2,12 @@
 
 **Goal:** write short scripts with arguments, conditions and loops.
 
-**Starting state:** servers running. All commands run on **server1**: log in with `make shell` on your Mac.      
+**Starting state:** servers running.  
+All commands run on **server1**: log in with `make shell` on your Mac.      
 If the servers are not running, start them first with `make setup`.
 
-**How to work:** read the line above each command, run the command, then compare what you see before you go on.
+**How to work:** read the line above each command, run the command,  
+then compare what you see before you go on.
 
 ## The idea in one minute
 
@@ -24,12 +26,15 @@ Most admin scripts are small: take an argument, check something, repeat somethin
 ## Step 1: Arguments and a condition
 
 A script usually starts by checking what it was given.      
-This one takes a user name, tells you whether that user exists, and leaves an exit code that other programs can check.
+This one takes a user name, tells you whether that user exists,  
+and leaves an exit code that other programs can check.
 
 Create the script.      
-`cat > file <<'EOF'` writes everything up to the line `EOF` into the file, so paste the whole block at once.      
+`cat > file <<'EOF'` writes everything up to the line `EOF` into the file,  
+so paste the whole block at once.      
 Inside: the first `if` stops when there is not exactly one argument (`$#`);      
-the second runs `id`, hides its output with `&> /dev/null`, and looks only at whether it succeeded.
+the second runs `id`, hides its output with `&> /dev/null`,  
+and looks only at whether it succeeded.
 
 ```bash
 cat > check-user.sh <<'EOF'
@@ -77,7 +82,8 @@ Run it with a user that does not exist. You should see code `1`.
 
 **Expect:** exit codes 2, 0 and 1.
 
-`if` looks only at the exit code. `[ ... ]` is itself a command, so it needs spaces around the brackets.
+`if` looks only at the exit code.  
+`[ ... ]` is itself a command, so it needs spaces around the brackets.
 
 | Test | True when |
 |---|---|
@@ -145,7 +151,8 @@ for name in web db cache; do echo "host: $name"; done
 ```
 
 Loop over **files**.      
-The shell replaces `/etc/ho*` with the matching names, and `$(wc -l < "$file")` inserts each file's number of lines.
+The shell replaces `/etc/ho*` with the matching names,  
+and `$(wc -l < "$file")` inserts each file's number of lines.
 
 ```bash
 for file in /etc/ho*; do echo "$file has $(wc -l < "$file") lines"; done
@@ -202,7 +209,8 @@ done < people.txt
 
 ## Step 5: Use the output of a command
 
-`$( )` runs a command and gives you its output as a value, which you can store in a variable and compare.
+`$( )` runs a command and gives you its output as a value,  
+which you can store in a variable and compare.
 
 Create the script. `${1:-80}` means "the first argument, or 80 if there is none".       
 `used` takes the last line of `df` and keeps only its digits.
@@ -264,7 +272,8 @@ Two errors. Find both. `bash -x broken.sh` shows every line as it runs.
 
 No spaces around `=` when you assign, and spaces inside `[ ]`.
 
-Correct both mistakes. `sed -i 's/old/new/'` replaces text inside the file; you can also do it in `vim`.
+Correct both mistakes.  
+`sed -i 's/old/new/'` replaces text inside the file; you can also do it in `vim`.
 
 ```bash
 sed -i 's/^name = /name=/; s/\[\$name = "anna"\]/[ "$name" = "anna" ]/' broken.sh
@@ -291,7 +300,8 @@ Write `/usr/local/bin/mkusers`:
 <summary>Solution</summary>
 
 Create the script. `sudo tee` is needed because only root may write in `/usr/local/bin`.      
-It checks the number of arguments, then the file (`! -f` means "is not a file"), then reads the names and creates only the missing users.
+It checks the number of arguments, then the file (`! -f` means "is not a file"),  
+then reads the names and creates only the missing users.
 
 ```bash
 sudo tee /usr/local/bin/mkusers > /dev/null <<'EOF'
@@ -342,7 +352,8 @@ Test it with the real list. You should see `0`.
 sudo /usr/local/bin/mkusers names.txt; echo $?
 ```
 
-Run it again: the users exist already, so nothing should happen and there should be no error.
+Run it again: the users exist already,  
+so nothing should happen and there should be no error.
 
 ```bash
 sudo /usr/local/bin/mkusers names.txt; echo $?

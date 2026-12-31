@@ -4,7 +4,8 @@
 
 **Starting state:** fresh servers. All commands run on **server1**.
 
-**How to work:** read the line above each command, run the command, then compare what you see before you go on.
+**How to work:** read the line above each command, run the command,  
+then compare what you see before you go on.
 
 ## The idea in one minute
 
@@ -16,11 +17,13 @@
 | `.timer` | starts a service at a chosen time |
 | `.target` | a group of units: the state the server boots into |
 
-The two questions are always separate: is it running **now** (`start`), and will it start **at boot** (`enable`)?
+The two questions are always separate:  
+is it running **now** (`start`), and will it start **at boot** (`enable`)?
 
 ### Bootstrap
 
-On your **Mac**, in the root folder of this repository: create two fresh servers. This deletes whatever was on them.
+On your **Mac**, in the root folder of this repository: create two fresh servers.  
+This deletes whatever was on them.
 
 ```console
 make reset
@@ -36,7 +39,8 @@ make shell
 
 ## Step 1: Start and enable
 
-You install a web server and watch the two settings, *running now* and *starts at boot*, change.
+You install a web server and watch the two settings,  
+*running now* and *starts at boot*, change.
 
 Install the web server, whose package and service are both called `httpd`.
 
@@ -74,7 +78,9 @@ Check. You should see `enabled`.
 systemctl is-enabled httpd
 ```
 
-Show the full state. This is the first command to use when a service misbehaves. `--no-pager` prints straight to the screen.
+Show the full state.  
+This is the first command to use when a service misbehaves.  
+`--no-pager` prints straight to the screen.
 
 ```bash
 systemctl status httpd --no-pager | head -5
@@ -106,7 +112,8 @@ sudo systemctl disable --now httpd
 
 ## Step 2: Mask
 
-Disabling a service does not stop somebody, or another service, from starting it. Masking does.
+Disabling a service does not stop somebody, or another service, from starting it.  
+Masking does.
 
 Mask the service.
 
@@ -130,9 +137,11 @@ A masked unit cannot start at all, not even by hand.
 
 ## Step 3: Write your own service
 
-A service is described by a text file in `/etc/systemd/system/`. You write a tiny one that runs a single command.
+A service is described by a text file in `/etc/systemd/system/`.  
+You write a tiny one that runs a single command.
 
-Create the file. Paste the whole block. `Type=oneshot` means "run once and finish"; `ExecStart` is the command, with its full path.
+Create the file. Paste the whole block.  
+`Type=oneshot` means "run once and finish"; `ExecStart` is the command, with its full path.
 
 ```bash
 sudo tee /etc/systemd/system/hello.service <<'EOF'
@@ -167,7 +176,8 @@ After every change to a unit file: `daemon-reload`.
 
 ## Step 4: A systemd timer
 
-A timer starts a service at a chosen time. You now make the service from step 3 run by itself.
+A timer starts a service at a chosen time.  
+You now make the service from step 3 run by itself.
 
 Create the timer. `OnCalendar` is when; `WantedBy=timers.target` is what makes `enable` work.
 
@@ -185,7 +195,8 @@ WantedBy=timers.target
 EOF
 ```
 
-Check that systemd understands the time as you meant it. `Next elapse` shows when it would run next.
+Check that systemd understands the time as you meant it.  
+`Next elapse` shows when it would run next.
 
 ```bash
 systemd-analyze calendar 'Mon..Fri 07:30'
@@ -214,9 +225,13 @@ A timer starts the service with the **same name**. You enable the timer, not the
 
 ## Step 5: cron
 
-cron is the older and shorter way to repeat a job. Every user has a table, the **crontab**, with one job per line: five time fields, then the command. The diagram below shows the fields.
+cron is the older and shorter way to repeat a job.  
+Every user has a table, the **crontab**, with one job per line:  
+five time fields, then the command.  
+The diagram below shows the fields.
 
-Give yourself a job that runs every 5 minutes (`*/5`). `crontab -` reads the table from the pipe and **replaces** the one you had.
+Give yourself a job that runs every 5 minutes (`*/5`).  
+`crontab -` reads the table from the pipe and **replaces** the one you had.
 
 ```bash
 echo '*/5 * * * * echo tick >> /tmp/tick' | crontab -
@@ -246,7 +261,8 @@ List carla's jobs.
 sudo crontab -l -u carla
 ```
 
-Create a **system** job, as a file in `/etc/cron.d`. Notice the extra word `root`: the user who runs it.
+Create a **system** job, as a file in `/etc/cron.d`.  
+Notice the extra word `root`: the user who runs it.
 
 ```bash
 echo '15 4 * * * root /usr/bin/true' | sudo tee /etc/cron.d/nightly
@@ -299,7 +315,8 @@ Schedule another one, for tonight.
 echo 'true' | at 23:55
 ```
 
-Remove the job with the highest number, the one you just added. The part in `$( )` finds its number; by hand you would type `atrm 2`, for example.
+Remove the job with the highest number, the one you just added.  
+The part in `$( )` finds its number; by hand you would type `atrm 2`, for example.
 
 ```bash
 atrm $(atq | sort -n | awk 'END{print $1}')
@@ -315,7 +332,8 @@ atq
 
 ## Step 7: Time
 
-Logs and logins depend on a correct clock. `chronyd` keeps it right by asking time servers on the internet.
+Logs and logins depend on a correct clock.  
+`chronyd` keeps it right by asking time servers on the internet.
 
 Show the time, the time zone and whether the clock is synchronized.
 
@@ -360,11 +378,13 @@ timedatectl | grep -E 'zone|NTP'
 ```
 
 `pool` is a name that stands for many servers; for a single one, write `server NAME iburst`.  
-In `chronyc sources`, `^*` marks the server in use. Right after a restart you see `^?`: wait a minute.
+In `chronyc sources`, `^*` marks the server in use.  
+Right after a restart you see `^?`: wait a minute.
 
 ## Step 8: Boot targets
 
-The default target decides what the server boots into: `multi-user.target` is text only, `graphical.target` adds a desktop.
+The default target decides what the server boots into:  
+`multi-user.target` is text only, `graphical.target` adds a desktop.
 
 Show the current default.
 
@@ -390,7 +410,8 @@ Set the default to text mode, the right one for this server.
 sudo systemctl set-default multi-user.target
 ```
 
-`isolate` switches right now, without a reboot. You will do it in [Lab 12](../12-boot-recovery/), where you have the server's screen.
+`isolate` switches right now, without a reboot.  
+You will do it in [Lab 12](../12-boot-recovery/), where you have the server's screen.
 
 ---
 
@@ -487,7 +508,8 @@ echo '23 14 * * * /usr/bin/logger cron-carla' | sudo crontab -u carla -
 printf '[Service]\nType=oneshot\nExecStart=/usr/bin/touch /var/tmp/stamp\n' | sudo tee /etc/systemd/system/stamp.service
 ```
 
-Create a timer with the same name. `*:0/10` means "every hour, from minute 0, every 10 minutes".
+Create a timer with the same name.  
+`*:0/10` means "every hour, from minute 0, every 10 minutes".
 
 ```bash
 printf '[Timer]\nOnCalendar=*:0/10\n\n[Install]\nWantedBy=timers.target\n' | sudo tee /etc/systemd/system/stamp.timer
@@ -533,13 +555,15 @@ sleep 4; chronyc sources
 
 Now prove it survives:
 
-Restart server1. Your session closes. Wait about half a minute, then log in again with `make shell`.
+Restart server1. Your session closes.  
+Wait about half a minute, then log in again with `make shell`.
 
 ```bash reboot
 sudo reboot
 ```
 
-You should see `active` three times: once each for the web server, the timer and the time service.
+You should see `active` three times:  
+once each for the web server, the timer and the time service.
 
 ```bash
 systemctl is-active httpd stamp.timer chronyd
