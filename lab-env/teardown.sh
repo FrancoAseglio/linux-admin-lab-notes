@@ -4,6 +4,7 @@
 # Lima's download cache is kept (`limactl prune` empties it).
 set -euo pipefail
 cd "$(dirname "$0")"
+./console-closed.sh
 for vm in server1 server2 lab-base; do limactl delete -f "$vm" >/dev/null 2>&1 || true; done
 for s in server1 server2; do for d in b c; do
   limactl disk delete -f "lab-$s-$d" >/dev/null 2>&1 || true

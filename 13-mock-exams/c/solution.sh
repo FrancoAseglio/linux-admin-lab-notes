@@ -1,5 +1,5 @@
 # One possible solution of mock exam C. Run as root on server1 (sudo -i).
-# 1: at the boot menu, in the window: e, add init=/bin/bash to the linux line, Ctrl+X, then
+# 1: at the boot menu (make console): e, add init=/bin/bash to the linux line, Ctrl+X, then
 #   mount -o remount,rw /
 #   passwd root
 #   touch /.autorelabel

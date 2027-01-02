@@ -3,6 +3,7 @@
 # Use it at the start of every lab. The prepared base server is kept, so it is quick.
 set -euo pipefail
 cd "$(dirname "$0")"
+./console-closed.sh
 for s in server1 server2; do
   (
     limactl delete -f "$s" >/dev/null 2>&1 || true

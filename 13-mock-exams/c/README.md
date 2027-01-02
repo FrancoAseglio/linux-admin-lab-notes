@@ -6,11 +6,8 @@
 make exam-c
 ```
 
-```console
-make shell
-```
-
-This one also opens server1's screen in a window: you need it for task 1. Leave `eth0` alone.
+This opens server1's own screen in your terminal, at the boot menu: do task 1 there.  
+Then type `poweroff`, and log in with `make shell` for the other tasks. Leave `eth0` alone.
 
 1. **Root.** Nobody knows root's password.  
    Set it to `Phoenix-88` **through the boot menu**.  

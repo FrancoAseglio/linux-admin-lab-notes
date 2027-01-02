@@ -58,7 +58,7 @@ Fresh servers, in about 20 seconds. It deletes what is on both:
 make reset
 ```
 
-Open server1's screen in a window, for lab 12:
+Show server1's own screen in your terminal, for lab 12:
 
 ```console
 make console
@@ -114,6 +114,7 @@ These passwords are public: the servers are for learning on your own machine.
 ## Prerequisites
 
 - A Mac with [Lima](https://lima-vm.io) 2.0 or later: `brew install lima`
+- For lab 12 and mock exam C only: `brew install qemu`
 - `make`, part of Apple's command line tools: `xcode-select --install`
 - About 4 GB of free memory while the servers run, and 10 GB of disk
 

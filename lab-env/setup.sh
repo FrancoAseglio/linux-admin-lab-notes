@@ -6,6 +6,7 @@
 #   server2    the "other machine" on the network + blank disks vdb, vdc
 set -euo pipefail
 cd "$(dirname "$0")"
+./console-closed.sh
 
 command -v limactl >/dev/null || { echo "Lima is missing: brew install lima" >&2; exit 1; }
 
@@ -28,6 +29,18 @@ if [ -e .base-incomplete ] || ! exists lab-base; then
   rm -f .base-incomplete
 fi
 
+# The first server to start also starts the network they share. When both do it at the
+# same moment they can end up on two separate networks, so server2 waits for server1.
+wait_for_network() {
+  local dir=${LIMA_HOME:-$HOME/.lima}/_networks/user-v2 i
+  for i in {1..120}; do
+    if kill -0 "$(cat "$dir/usernet_user-v2.pid" 2>/dev/null)" 2>/dev/null &&
+       [ -S "$dir/user-v2_fd.sock" ]; then sleep 1; return; fi
+    kill -0 "$1" 2>/dev/null || return 0   # server1 is done or has failed
+    sleep 0.5
+  done
+}
+
 make_server() {
   local name=$1 d
   if ! exists "$name"; then
@@ -39,16 +52,18 @@ make_server() {
       ".additionalDisks=[{\"name\":\"lab-$name-b\",\"format\":false},{\"name\":\"lab-$name-c\",\"format\":false}]"
     # The clone creates its own SSH host key, so forget the one of the base server.
     rm -f "${LIMA_HOME:-$HOME/.lima}/$name/ssh.known_hosts"
+    [ -z "${2:-}" ] || wait_for_network "$2"
     quiet limactl start --tty=false --timeout 3m "$name"
     limactl shell --workdir / "$name" sudo hostnamectl set-hostname "$name"
   elif [ "$(status "$name")" != Running ]; then
+    [ -z "${2:-}" ] || wait_for_network "$2"
     quiet limactl start --tty=false --timeout 3m "$name"
   fi
   echo "$name is ready"
 }
 
 make_server server1 & p1=$!
-make_server server2 & p2=$!
+make_server server2 $p1 & p2=$!
 wait $p1; wait $p2
 
 # Each server knows the other by name.

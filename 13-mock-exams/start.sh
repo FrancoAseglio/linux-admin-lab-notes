@@ -10,5 +10,5 @@ as_root() { limactl shell --workdir / "$1" sudo bash -s; }
 echo "Preparing exam $exam"
 as_root server2 < prepare-server2.sh >/dev/null 2>&1
 as_root server1 < "$exam/prepare.sh" >/dev/null 2>&1
-[ "$exam" != c ] || ../lab-env/console.sh
 echo "Ready. Tasks: 13-mock-exams/$exam/README.md    Started at $(date +%H:%M)"
+[ "$exam" != c ] || ../lab-env/console.sh   # task 1 starts at the boot menu

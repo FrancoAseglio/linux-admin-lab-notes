@@ -30,28 +30,18 @@ This deletes whatever was on them.
 make reset
 ```
 
-Still on your Mac: restart server1 with its screen in a window.
+Still on your Mac: install QEMU, which shows the server's own screen from step 2 on.  
+You need it only once.
 
 ```console
-make console
+brew install qemu
 ```
 
-The second command opens **server1's screen** in a window. Log in there as `root`, password `root`.
-
-> The window appears only after the server has started.  
-> To see the boot menu, run `reboot` **inside** the server.  
-> You then have 20 seconds:  
-> click on the window and press an arrow key to stop the countdown.  
-> While it restarts the picture may be blurred for a few seconds.
-
-For the commands that you copy and paste, a normal session is easier.  
-In your Mac's terminal:
+Log in to server1.
 
 ```console
 make shell
 ```
-
-Use the **window** only where the text says so.
 
 ---
 
@@ -137,12 +127,47 @@ To boot an older kernel by default: `sudo grubby --set-default /boot/vmlinuz-VER
 A target is a state of the system.  
 For repairs you go down to `rescue.target`, where almost nothing runs.
 
-In the **window**, as root:
+`make shell` needs the network, which stops in `rescue.target`.  
+So from here on you use the **console**: the server's own screen and keyboard, in your terminal.
 
-```text
-systemctl isolate rescue.target       # asks for root's password; no network, so SSH is gone
-systemctl list-units --type=service
-systemctl isolate multi-user.target   # back to normal
+Log out of server1.
+
+```bash
+exit
+```
+
+On your Mac: open the console. server1 restarts in this terminal, and you see it boot.
+
+```console
+make console
+```
+
+The boot menu waits 20 seconds, then the server starts.  
+Log in as `root`, password `root`.
+
+| In the console | |
+|---|---|
+| stop at the boot menu | press an arrow key |
+| see the boot menu again | `reboot` |
+| leave, and go back to `make shell` | `poweroff` |
+| the server hangs | `Ctrl+]`, then `x`: like pulling the plug |
+
+Go down to `rescue.target`. It asks for root's password.
+
+```bash
+systemctl isolate rescue.target
+```
+
+List what still runs: only a few services.
+
+```bash
+systemctl list-units --type=service --no-pager
+```
+
+Go back to normal. After up to half a minute you see the login prompt again.
+
+```bash
+systemctl isolate multi-user.target
 ```
 
 You can also choose it for one boot only:  
@@ -150,7 +175,7 @@ in GRUB, press `e` and add `systemd.unit=rescue.target` at the end of the `linux
 
 ## Step 3: You lost root's password
 
-The most famous repair. Do it in the **window** until you need no notes.
+The most famous repair. Do it in the **console** until you need no notes.
 
 Lose the password first:
 
@@ -202,12 +227,13 @@ Add a line for a disk that does not exist.
 echo '/dev/vdz1 /missing xfs defaults 0 0' | sudo tee -a /etc/fstab
 ```
 
-Reboot from the window. After about 90 seconds you see **emergency mode**.
+Type `reboot` in the console. After about 90 seconds you see **emergency mode**.
 
 1. Enter root's password.
 2. Read the reason: `journalctl -b -p err`, or `systemctl --failed`.
 3. Remove the line: `vim /etc/fstab`.
 4. `systemctl daemon-reload`, then `mount -a` to check, then `reboot`.
+5. When it starts normally again, log in and type `poweroff` to leave the console.
 
 If `/` is read-only: `mount -o remount,rw /`.
 
@@ -218,7 +244,7 @@ For disks that may be missing, add the option `nofail`.
 
 ## Exam drill
 
-In the window, against the clock:
+In the console, against the clock:
 
 | Task | Target time |
 |---|---|
